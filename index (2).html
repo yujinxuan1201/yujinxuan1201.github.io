@@ -1,0 +1,1274 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆市110中学 - 首页</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#FF7D00',
+                        dark: '#1D2129',
+                        light: '#F2F3F5',
+                        'gray-light': '#C9CDD4',
+                        'gray-medium': '#86909C'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.25);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-light-light text-dark antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/4a1712a70d574f1fabe967da65ac1b9f~tplv-a9rns2rl98-image.image?rcl=20250804023525DCBABD7EC39155ADD0F1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754850925&amp;x-signature=%2BNDGNR0tdPqIOUzd6yD0uWAr93E%3D" alt="重庆市110中学Logo" class="w-10 h-10 rounded-lg mr-3 object-cover">
+                        <span class="text-xl font-bold text-dark hidden lg:text-2xl">重庆市110中学</span>
+                    </a>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom border-b-2 border-primary py-1">首页</a>
+                    <a href="#about" class="text-dark hover hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">学校概况</a>
+                    <a href="#teachers" class="text-dark hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">师资力量</a>
+                    <a href="#admissions" class="text-dark hover hover hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">招生信息</a>
+                    <a href="#courses" class="text-dark hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">课程设置</a>
+                    <a href="#achievements" class="text-dark hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">教研成果</a>
+                    <a href="#campus" class="text-dark hover:text-primary transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">校园文化</a>
+                    <a href="#contact" class="text-dark hover:text-primary transition transition-custom border-b-2 border-transparent hover:border-primary/50 py-1">联系我们</a>
+                </nav>
+                
+                <!-- 快捷按钮 -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#service" class="px-4 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary/5 transition-custom">
+                        <i class="fa fa-cog mr-1"></i> 在线服务
+                    </a>
+                    <button class="p-2 text-dark hover hover:text-primary transition-custom">
+                        <i class="fa fa-search text-lg"></i>
+                    </button>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden p-2 text-dark hover:text-primary transition-custom">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#" class="block py-2 text-primary font-medium">首页</a>
+                <a href="#about" class="block py-2 text-dark hover:text-primary transition-custom">学校概况</a>
+                <a href="#teachers" class="block py-2 text-dark hover:text-primary transition-custom">师资力量</a>
+                <a href="#admissions" class="block py-2 text-dark hover:text-primary transition-custom">招生信息</a>
+                <a href="#courses" class="block py-2 text-dark hover hover:text-primary transition-custom">课程设置</a>
+                <a href="#achievements" class="block py-2 text-dark hover:text-primary transition-custom">教研成果</a>
+                <a href="#campus" class="block py-2 text-dark hover:text-primary transition-custom">校园文化</a>
+                <a href="#contact" class="block py-2 text-dark hover:text-primary transition-custom">联系我们</a>
+                <div class="pt-2 flex items items-center justify-between border-t">
+                    <a href="#service" class="px-4 py-2 text-sm font-medium text-primary border border-primary rounded-lg hover:bg-primary/5 transition-custom inline-block">
+                        <i class="fa fa-cog mr-1"></i> 在线服务
+                    </a>
+                    <button class="p-2 text-dark hover:text-primary transition-custom">
+                        <i class="fa fa-search text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative pt-16 md:pt-20">
+        <div class="relative h-[500px] md:h-[600px] overflow-hidden">
+            <!-- 轮播图 -->
+            <div id="carousel" class="h-full">
+                <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+                    <img src="https://p3-search.byteimg.com/obj/labis/6402aeb7374ce14d27363bb5e6727120" alt="重庆市110中学校园风光" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-dark/70 to-dark/30"></div>
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="max-w-2xl text-white">
+                                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow-lg mb-4">
+                                    培养未来栋梁<br>塑造美好人生
+                                </h1>
+                                <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 text-shadow mb-8 max-w-xl">
+                                    重庆市110中学秉承"求真、笃行、善学、尚美"的校训，致力于为学生提供优质教育
+                                </p>
+                                <div class="flex flex flex-wrap gap-4">
+                                    <a href="#about" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-custom shadow-lg hover:shadow-xl">
+                                        了解学校 <i class="fa fa-arrow-right ml-2"></i>
+                                    </a>
+                                    <a href="#admissions" class="px-6 py-3 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border border-white/30 font-medium rounded-lg transition-custom">
+                                        招生咨询
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 轮播控制 -->
+            <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-2">
+                <button class="w-3 h-3 rounded-full bg-white opacity-100"></button>
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-custom"></button>
+                <button class="w-3 h-3 rounded-full-full bg-white/50 hover:bg-white/80 transition-custom"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学校简介 -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">学校概况</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">
+                    重庆市110中学创建于1972年，是一所具有深厚文化底蕴和优良办学传统的示范初中
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-dark">办学理念</h3>
+                    <p class="text-gray-medium mb-6 leading-relaxed">
+                        学校坚持"一切为了学生的发展，一切为了学生而发展"的办学宗旨，以"求真、笃行、善学、尚美"为校训，致力于培养德智体美劳全面发展的社会主义建设者和接班人。
+                    </p>
+                    <p class="text-gray-medium mb-8 leading-relaxed">
+                        重庆市第110中学校位于南岸区学府大道，与重庆交通大学、重庆工商大学、重庆第二师范学院等毗邻，书香气息浓，文化底蕴深。经过五十余年的发展，学校已形成了鲜明的办学特色和优良的教风学风，教育教学质量稳步提升，赢得了社会各界的广泛赞誉。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="text-primary text-3xl font-bold mb-2">53+</div>
+                            <div class="text-gray-medium text-sm">办学历史</div>
+                        </div>
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="text-primary text-3xl font-bold mb-2">38</div>
+                            <div class="text-gray-medium text-sm">教学班级</div>
+                        </div>
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="text-primary text-3xl font-bold mb-2">140+</div>
+                            <div class="text-gray-medium text-sm">教职工</div>
+                        </div>
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="text-primary text-3xl font-bold mb-2">2150+</div>
+                            <div class="text-gray-medium text-sm">在校学生</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                        查看详细介绍 <i class="fa fa-long-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="order-1 lg:order-2 relative">
+                    <img src="https://p3-search.byteimg.com/obj/labis/860538663fcdda3eec474b9efc554d72" alt="重庆市110中学教学楼" class="w-full h-auto rounded-xl shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-primary text-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-3xl font-bold">南岸区示范初中</div>
+                        <div class="text-sm opacity-90">重庆市南岸区教育局认证</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻动态 -->
+    <section class="py-16 md:py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex flex-col md:flex:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">新闻动态</h2>
+                    <div class="w-20 h-1 bg-primary mb-6"></div>
+                    <p class="text-gray-medium max-w-2xl">及时了解学校最新资讯、通知公告和活动报道</p>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                    查看全部新闻 <i class="fa fa-angle-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 新闻卡片1 -->
+                <div class="bg-white rounded-xl overflow overflow-hidden shadow-md card card-hover">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/24/600/400" alt="学校运动会" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">
+                            校园活动
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-gray-medium text-sm mb-3">
+                            <i class="fa fa-calendar-o mr-2"></i> 2025-05-15
+                            <span class="mx-2">|</span>
+                            <i class="fa fa-eye mr-2"></i> 1258
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-custom">
+                            <a href="#">我校第34届秋季田径运动会圆满落幕</a>
+                        </h3>
+                        <p class="text-gray-medium mb-4 line-clamp-3">
+                            5月15日，我校第34届秋季田径运动会在学校体育场圆满落幕。本次运动会共设28个比赛项目，全校2150余名师生参与其中，展现了良好的体育精神和竞技水平。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                            阅读更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻卡片2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/25/600/400" alt="教学研讨会" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-accent text-white text-sm font-medium px-3 py-1 rounded-full">
+                            教学科研
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-gray-medium text-sm mb-3">
+                            <i class="fa fa-calendar-o mr-2"></i> 2025-02-10
+                            <span class="mx-2">|</span>
+                            <i class="fa fa-eye mr-2"></i> 986
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-custom">
+                            <a href="#">我校举办2025年教学创新研讨会</a>
+                        </h3>
+                        <p class="text-gray-medium mb-4 line-clamp-3">
+                            在第41个教师节来临之际，我校举办了2025年教学创新研讨会，邀请了市内知名教育专家和本校骨干教师共同探讨新时代教育教学创新模式，推动学校教学质量提升。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                            阅读更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻卡片3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/26/600/400" alt="招生公告" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">
+                            通知公告
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-gray-medium text-sm mb-3">
+                            <i class="fa fa-calendar-o mr-2"></i> 2025-09-01
+                            <span class="mx-2">|</span>
+                            <i class="fa fa-eye mr-2"></i> 2563
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-custom">
+                            <a href="#">2025年秋季学期新生入学须知</a>
+                        </h3>
+                        <p class="text-gray-medium mb-4 line-clamp-3">
+                            欢迎2025级新同学加入重庆市110中学大家庭！为帮助您顺利办理入学手续，现将有关事项通知如下：报到时间、地点、所需材料、注意事项等，请各位新生及家长仔细阅读。
+                        </p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-custom">
+                            阅读更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资力量 -->
+    <section id="teachers" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">师资力量</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">
+                    学校拥有一支结构合理、经验丰富、爱岗敬业的教师队伍，其中市级骨干教师4人，区级学科带头人、骨干教师28人，高级教师35人
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 教师1 -->
+                <div class="bg-light rounded-xl overflow-hidden text-center card-hover">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/9004c2946fa84014b68674bfada710ff~tplv-a9rns2rl98-image.image?rcl=20250804025013CDE417E5AFBD21A6F096&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754851814&amp;x-signature=wHG9fusTYR3lHE80YCJNeYfyG30%3D" alt="张明老师" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 -mt-12 bg-white rounded-t-xl mx-4 relative z-10">
+                        <h3 class="text-xl font-bold mb-1">张明</h3>
+                        <p class="text-primary mb-3">语文高级教师</p>
+                        <p class="text-gray-medium text-sm mb-4">
+                            市级骨干教师，从事语文教学27年，发表论文15余篇，教学经验丰富
+                        </p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-user"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师2 -->
+                <div class="bg-light rounded-xl overflow-hidden text-center card-hover">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/1192030bcd2c49b6837d7361107497c5~tplv-a9rns2rl98-image.image?rcl=202508040249098A974FE719227F8E38E7&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754851749&amp;x-signature=PnUlJQRxFjzxJzJGWUY8l2MohUU%3D" alt="李华老师" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 -mt-12 bg-white rounded-t-xl mx-4 relative z-10">
+                        <h3 class="text-xl font-bold mb-1">黄亚华</h3>
+                        <p class="text-primary mb-3">数学高级教师</p>
+                        <p class="text-gray-medium text-sm mb-4">
+                            区级学科带头人，多次指导学生在数学竞赛中获奖
+                        </p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-user"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师3 -->
+                <div class="bg-light rounded-xl overflow-hidden text-center card-hover">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d0e39be86a7b469bb796d73a849e90e0~tplv-a9rns2rl98-image.image?rcl=20250804025033632D61A94B180DAADD84&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754851833&amp;x-signature=DaBTxS%2FcSDxBR74vR0yIYVyONT4%3D" alt="王芳老师" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 -mt-12 bg-white rounded-t-xl mx-4 relative z-10">
+                        <h3 class="text-xl font-bold mb-1">王芳</h3>
+                        <p class="text-primary mb-3">英语高级教师</p>
+                        <p class="text-gray-medium text-sm mb-4">
+                            留学归国，区级骨干教师，专注英语教学研究，出版专著2部
+                        </p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-user"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师4 -->
+                <div class="bg-light rounded-xl overflow-hidden text-center card-hover">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/894c865813ee4f2ebc5df706959ca8f7~tplv-a9rns2rl98-image.image?rcl=202508040253027406B14BBDF64C792BC1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754851982&amp;x-signature=LUnhaRba7Odgz61T7aJwcqd9qi0%3D" alt="刘强老师" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 -mt-12 bg-white rounded-t-xl mx-4 relative z-10">
+                        <h3 class="text-xl font-bold mb-1">刘强</h3>
+                        <p class="text-primary mb-3">物理高级教师</p>
+                        <p class="text-gray-medium text-sm mb-4">
+                            市级骨干教师，物理奥林匹克竞赛金牌教练，教学经验丰富
+                        </p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-medium hover:text-primary transition-custom">
+                                <i class="fa fa-user"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.jszg.edu.cn/" class="inline-block px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition-custom">
+                    查看全部教师 <i class="fa fa-external-link ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程设置 -->
+    <section id="courses" class="py-16 md:py-24 bg-gradient-to-b from-white to-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">课程设置</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">
+                    多元化课程体系，满足学生全面发展需求
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- 课程类别1 -->
+                <div class="bg-white rounded-xl p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-book text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">基础课程</h3>
+                    <p class="text-gray-medium mb-6">
+                        涵盖语文、数学、英语、物理、化学、生物、历史、地理、政治等国家规定的必修课程，夯实学生基础知识。
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">严格按照国家课程标准实施教学</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">注重知识的系统性和连贯性</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">培养学生的学科核心素养</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom inline-flex items-center">
+                        了解详情 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 课程类别2 -->
+                <div class="bg-white rounded-xl p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-lightbulb-o text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">特色课程</h3>
+                    <p class="text-gray-medium mb-6">
+                        开设科技创新、艺术体育、人文素养等特色课程，发展学生兴趣特长，促进学生个性化发展。
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">30+门特色选修课程供学生选择</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">专业教师指导，配备先进教学设施</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">注重实践能力和创新思维培养</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom inline-flex items-center">
+                        了解详情 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 课程类别3 -->
+                <div class="bg-white rounded-xl p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-users text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">实践活动</h3>
+                    <p class="text-gray-medium mb-6">
+                        开展志愿服务、研学旅行、社会调查等实践活动，提升学生的社会责任感和实践能力。
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">校内外实践相结合，拓展学生视野</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">与多个单位建立实践教育基地</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-medium">培养学生解决实际问题的能力</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom inline-flex items-center">
+                        了解详情 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 课程数据统计 -->
+            <div class="bg-white rounded-xl p-8 shadow-md">
+                <h3 class="text-2xl font-bold mb-8 text-center">课程开设情况</h3>
+                <div class="h-80">
+                    <canvas id="coursesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 招生信息 -->
+    <section id="admissions" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">招生信息</h2>
+                    <div class="w-20 h-1 bg-primary mb-6"></div>
+                    <p class="text-gray-medium mb-8">
+                        重庆市110中学面向全市招收初中学生，遵循公平、公正、公开的原则，择优录取。
+                    </p>
+                    
+                    <div class="bg-light rounded-xl p-6 mb-8">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-calendar-check-o text-primary mr-3"></i> 招生时间表
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex">
+                                <div class="min-w-[120px] font-medium">初中招生</div>
+                                <div class="text-gray-medium">每年6月-7月</div>
+                            </li>
+                            <li class="flex">
+                                <div class="min-w-[120px] font-medium">咨询时间</div>
+                                <div class="text-gray-medium">工作日 9:00-11:30, 14:30-17:00</div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i> 招生咨询
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fa fa-phone-square text-primary mr-3"></i>
+                                <div>招生办公室: 023-12345678</div>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-envelope-square text-primary mr-3"></i>
+                                <div>邮箱: admissions@cq110school.com</div>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker text-primary mr-3"></i>
+                                <div>地址: 重庆市南岸区南坪镇学府大道15号</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <div class="bg-primary/5 rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">2025年招生简章</h3>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-3">一、招生计划</h4>
+                            <ul class="space-y-2 text-gray-medium ml-6 list-disc">
+                                <li>初中部: 计划招收12个班，共540名学生</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-3">二、报名条件</h4>
+                            <ul class="space-y-2 text-gray-medium ml-6 list-disc">
+                                <li>符合重庆市义务教育阶段入学条件的小学毕业生</li>
+                                <li>品行端正，遵守纪律，身心健康</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-3">三、报名方式</h4>
+                            <ul class="space-y-2 text-gray-medium ml-6 list-disc">
+                                <li>按照重庆市义务教育阶段招生政策执行，通过网上报名系统报名</li>
+                                <li>特长生: 需额外参加我校组织的专业测试</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" class="inline-block px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-custom shadow-md">
+                                在线报名 <i class="fa fa-paper-plane ml-2"></i>
+                            </a>
+                            <a href="#" class="inline-block ml-4 px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-custom">
+                                下载招生简章
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教研成果 -->
+    <section id="achievements" class="py-16 md:py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">教研成果</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">
+                    学校重视教育教学研究，取得了丰硕的教研成果
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- 教研成果统计 -->
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold mb-6">教研成果统计</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">省级以上教学成果奖</span>
+                                <span class="text-primary font-bold">32项</span>
+                            </div>
+                            <div class="w-full bg-light rounded-full h-3">
+                                <div class="bg-primary h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">公开发表论文</span>
+                                <span class="text-primary font-bold">412篇</span>
+                            </div>
+                            <div class="w-full bg-light rounded-full h-3">
+                                <div class="bg-primary h-3 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">出版专著/教材</span>
+                                <span class="text-primary font-bold">48部</span>
+                            </div>
+                            <div class="w-full bg-light rounded-full h-3">
+                                <div class="bg-primary h-3 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">市级以上课题</span>
+                                <span class="text-primary font-bold">42项</span>
+                            </div>
+                            <div class="w-full bg-light rounded-full h-3">
+                                <div class="bg-primary h-3 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 学生获奖情况 -->
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold mb-6">学生获奖情况</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start p-4 border border-gray-light rounded-lg hover:border-primary/50 transition-custom">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">全国中学生数学竞赛</h4>
+                                <p class="text-gray-medium text-sm">2025年，我校学生获得全国一等奖3名，二等奖6名，三等奖9名</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-4 border border-gray-light rounded-lg hover:border-primary/50 transition-custom">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">全国青少年科技创新大赛</h4>
+                                <p class="text-gray-medium text-sm">2025年，我校学生项目获得全国二等奖2项，省级一等奖4项</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-4 border border-gray-light rounded-lg hover:border-primary/50 transition-custom">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">重庆市中学生艺术节</h4>
+                                <p class="text-gray-medium text-sm">2025年，我校在舞蹈、器乐、绘画等项目中共获得一等奖8项</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start p-4 border border-gray-light rounded-lg hover:border-primary/50 transition-custom">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">重庆市中学生运动会</h4>
+                                <p class="text-gray-medium text-sm">2025年，我校获得团体总分第二名，15个项目进入前三名</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="inline-block px-6 py-3 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition-custom">
+                    查看更多成果 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园文化 -->
+    <section id="campus" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">校园文化</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">丰富多彩的校园文化活动，展现学生青春风采</p>
+            </div>
+            
+            <!-- 校园活动图片墙 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/23d52146abfb4cbea8dd64f294add9f7~tplv-a9rns2rl98-image.image?rcl=2025080403302096DB6E233A7108725E1A&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854221&amp;x-signature=ID2JULKJyvbZfVQQsoQ5Arr28oM%3D" alt="校园艺术节" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d73c2466c91e4bd9b9e307073cb84e92~tplv-a9rns2rl98-image.image?rcl=20250804033113B54303CA0D14CCB79309&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854273&amp;x-signature=u425UULfuNnnzVJBAmTjH%2F21xFw%3D" alt="科技节活动" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/5f0e9f6d6b2a406090ec483920560b8f~tplv-a9rns2rl98-image.image?rcl=202508040331347FAB7C942532FD80261A&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854295&amp;x-signature=YyHQgdqdEB%2FwvymozpJMpBb0Bi8%3D" alt="运动会" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-search.byteimg.com/obj/labis/8bfbb60411142886ed5de6e714b6a1bc" alt="志愿服务" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d759b06db5a94bbc8a9bf563833bece1~tplv-a9rns2rl98-image.image?rcl=202508040332045F693F07742DB4807D09&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854324&amp;x-signature=1j14DDUWwU7sICxUlfGtB08dmpg%3D" alt="文艺汇演" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/3de2fe15bfaa433dab06cf48b31eadac~tplv-a9rns2rl98-image.image?rcl=20250804033313CE8D7C24D9231E5B57FA&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854393&amp;x-signature=II9IARsjcG1vGj1FLSt7pOjfQBM%3D" alt="辩论比赛" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/8c932dd7b8da4157b9e8587af1a1e809~tplv-a9rns2rl98-image.image?rcl=20250804033342412D61E9F1EBB8A05ABE&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854422&amp;x-signature=LesgQBVElsn62%2FAkKh66hDqQpFo%3D" alt="社团活动" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/53e9175e57df4ec18ededca6f4e4d215~tplv-a9rns2rl98-image.image?rcl=2025080403353706D31E3D3D75347C76C6&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754854538&amp;x-signature=UBJA3BW9xn1hzO4QZ69bM6UF2CM%3D" alt="研学旅行" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+            
+            <!-- 学校精神文化 -->
+            <div class="bg-light rounded-xl p-8 mb-12">
+                <h3 class="text-2xl font-bold mb-8 text-center">学校精神文化</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg p-6 text-center card-hover">
+                        <h4 class="text-xl font-bold mb-2 text-primary">校训</h4>
+                        <p class="text-gray-medium">求真、笃行、善学、尚美</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center card-hover">
+                        <h4 class="text-xl font-bold mb-2 text-primary">校风</h4>
+                        <p class="text-gray-medium">文明、守纪、求真、进取</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center card-hover">
+                        <h4 class="text-xl font-bold mb-2 text-primary">教风</h4>
+                        <p class="text-gray-medium">敬业、爱生、务实、上进</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center card-hover">
+                        <h4 class="text-xl font-bold mb-2 text-primary">学风</h4>
+                        <p class="text-gray-medium">勤奋、刻苦、深思、好问</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 学生社团 -->
+            <div class="bg-light rounded-xl p-8">
+                <h3 class="text-2xl font-bold mb-8 text-center">学生社团</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-music text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">管弦乐团</h4>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-paint-brush text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">美术社</h4>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-rocket text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">科技社</h4>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-book text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">文学社</h4>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-futbol-o text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">足球社</h4>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 text-center card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa fa-comments text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-medium">辩论社</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线服务 -->
+    <section id="service" class="py-16 md:py-24 bg-primary/5">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">在线服务</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-medium max-w-2xl mx-auto text-lg">
+                    便捷的在线服务，为师生、家长提供高效支持
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 服务1 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-graduation-cap text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">成绩查询</h3>
+                    <p class="text-gray-medium mb-6">
+                        学生和家长可查询考试成绩和学习进度
+                    </p>
+                    <a href="#" class="inline-block px-4 py-2 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-custom">
+                        进入系统
+                    </a>
+                </div>
+                
+                <!-- 服务2 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-calendar text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">课程表查询</h3>
+                    <p class="text-gray-medium mb-6">
+                        查询各年级、班级的课程安排和教师信息
+                    </p>
+                    <a href="#" class="inline-block px-4 py-2 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-custom">
+                        查看课程表
+                    </a>
+                </div>
+                
+                <!-- 服务3 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-file-text-o text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">教学资源</h3>
+                    <p class="text-gray-medium mb-6">
+                        下载课件、教案、习题等教学资源
+                    </p>
+                    <a href="#" class="inline-block px-4 py-2 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-custom">
+                        资源中心
+                    </a>
+                </div>
+                
+                <!-- 服务4 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-md card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-envelope-o text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">留言咨询</h3>
+                    <p class="text-gray-medium mb-6">
+                        提交您的问题或建议，我们将及时回复
+                    </p>
+                    <a href="#" class="inline-block px-4 py-2 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-custom">
+                        在线留言
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 家校互动 -->
+            <div class="mt-16 bg-white rounded-xl p-8 shadow-md">
+                <h3 class="text-2xl font-bold mb-6 text-center">家校互动</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold mb-4">家长委员会</h4>
+                        <p class="text-gray-medium mb-4">
+                            学校家长委员会是连接学校与家庭的重要桥梁，由家长代表组成，参与学校管理，促进家校合作，共同为学生的成长创造良好环境。
+                        </p>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom inline-flex items-center">
+                            家长委员会章程 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-bold mb-4">家长开放日</h4>
+                        <p class="text-gray-medium mb-4">
+                            学校定期举办家长开放日活动，邀请家长走进校园，观摩课堂教学，参与学校活动，了解学生在校情况，促进家校沟通与合作。
+                        </p>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-custom inline-flex items-center">
+                            开放日安排 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">联系我们</h2>
+                    <div class="w-20 h-1 bg-primary mb-6"></div>
+                    <p class="text-gray-medium mb-8">
+                        欢迎您通过以下方式与我们联系，我们将竭诚为您提供服务
+                    </p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-map-marker text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">学校地址</h4>
+                                <p class="text-gray-medium">重庆市南岸区南坪镇学府大道15号重庆市110中学</p>
+                                <p class="text-gray-medium mt-2">毗邻重庆交通大学、重庆工商大学、重庆第二师范学院</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-phone text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">联系电话</h4>
+                                <p class="text-gray-medium">办公室: 023-62761100</p>
+                                <p class="text-gray-medium">教务处: 023-62761100</p>
+                                <p class="text-gray-medium">招生办: 023-62511889</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-envelope text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">电子邮箱</h4>
+                                <p class="text-gray-medium">办公室: office@cq110school.com</p>
+                                <p class="text-gray-medium">教务处: jwc@cq110school.com</p>
+                                <p class="text-gray-medium">招生办: admissions@cq110school.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-clock-o text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">工作时间</h4>
+                                <p class="text-gray-medium">周一至周五: 8:00-17:30</p>
+                                <p class="text-gray-medium">周六至周日: 休息（节假日除外）</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-4">关注我们</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                                <i class="fa fa-weixin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                                <i class="fa fa-qq"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-custom">
+                                <i class="fa fa-youtube-play"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-light rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">留言咨询</h3>
+                        <form>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium mb-2">姓名</label>
+                                    <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-light focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom" placeholder="请输入您的姓名">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium mb-2">电话</label>
+                                    <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg border border-gray-light focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom" placeholder="请输入您的联系电话">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="email" class="block text-sm font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-light focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom" placeholder="请输入您的邮箱地址">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-sm font-medium mb-2">咨询主题</label>
+                                <select id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-light focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom">
+                                    <option value="">请选择咨询主题</option>
+                                    <option value="admissions">招生咨询</option>
+                                    <option value="teaching">教学咨询</option>
+                                    <option value="facilities">设施咨询</option>
+                                    <option value="other">其他问题</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-sm font-medium mb-2">留言内容</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-light focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-custom resize-none" placeholder="请输入您的留言内容"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-custom shadow-md">
+                                提交留言 <i class="fa fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12 md:py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/0e58fdf7105041948e7520992fcfc09d~tplv-a9rns2rl98-image.image?rcl=202508040303287BC817C1A7E1D96398BB&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1754852608&amp;x-signature=U0%2BLg0%2FyOX18p30PWlB7HVekgEQ%3D" alt="重庆市110中学Logo" class="w-10 h-10 rounded-lg mr-3 object-cover">
+                        <span class="text-xl font-bold">重庆市110中学</span>
+                    </div>
+                    <p class="text-gray-light mb-6">
+                        秉承"求真、笃行、善学、尚美"的校训，以"一切为了学生的发展，一切为了学生而发展"为办学宗旨，培养德智体美劳全面发展的学生。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-light hover:text-white transition-custom">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-light hover:text-white transition-custom">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-light hover:text-white transition-custom">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-light hover:text-white transition-custom">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">首页</a></li>
+                        <li><a href="#about" class="text-gray-light hover:text-white transition-custom">学校概况</a></li>
+                        <li><a href="#teachers" class="text-gray-light hover:text-white transition-custom">师资力量</a></li>
+                        <li><a href="#admissions" class="text-gray-light hover:text-white transition-custom">招生信息</a></li>
+                        <li><a href="#courses" class="text-gray-light hover:text-white transition-custom">课程设置</a></li>
+                        <li><a href="#achievements" class="text-gray-light hover:text-white transition-custom">教研成果</a></li>
+                        <li><a href="#campus" class="text-gray-light hover:text-white transition-custom">校园文化</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">在线服务</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">成绩查询</a></li>
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">课程表查询</a></li>
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">教学资源下载</a></li>
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">在线报名</a></li>
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">留言咨询</a></li>
+                        <li><a href="#" class="text-gray-light hover:text-white transition-custom">家长委员会</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">联系方式</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-light"></i>
+                            <span class="text-gray-light">重庆市南岸区南坪镇学府大道15号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-3 text-gray-light"></i>
+                            <span class="text-gray-light">023-62761100</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mt-1 mr-3 text-gray-light"></i>
+                            <span class="text-gray-light">office@cq110school.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-light text-sm">
+                <p>© 2025 重庆市110中学 版权所有 | 渝ICP备XXXXXXXX号</p>
+                <p class="mt-2">地址：重庆市南岸区南坪镇学府大道15号 | 联系电话：023-12345678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // 关闭移动端菜单
+                    mobileMenu.classList.add('hidden');
+                    
+                    // 滚动到目标位置
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 课程图表
+        const ctx = document.getElementById('coursesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['语文', '数学', '英语', '物理', '化学', '生物', '历史', '地理', '政治'],
+                datasets: [
+                    {
+                        label: '必修课',
+                        data: [4, 4, 4, 3, 3, 3, 3, 3, 3],
+                        backgroundColor: '#165DFF',
+                        borderRadius: 6
+                    },
+                    {
+                        label: '选修课',
+                        data: [2, 2, 2, 1, 1, 1, 1, 1, 1],
+                        backgroundColor: '#36CFC9',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                    },
+                    y: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: '每周课时'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 图片懒加载
+        document.addEventListener("DOMContentLoaded", function() {
+            const lazyImages = [].slice.call(document.querySelectorAll("img"));
+            
+            if ("IntersectionObserver" in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src || lazyImage.src;
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            }
+        });
+    </script>
+
+    </body></html>
